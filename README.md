@@ -29,7 +29,7 @@ NEXUS REFACTOR deploys **8 specialized AI agents** in a coordinated swarm format
 
 ## Features
 
-- **Multi-Provider AI Support** — Choose between Claude Sonnet 4 (Anthropic) or GPT-4o (OpenAI)
+- **Multi-Provider AI Support** — Choose between Claude Sonnet 5.6 (Anthropic) or GPT-4o (OpenAI)
 - **Server-Side API Proxy** — API keys are sent through Next.js API routes, never exposed client-side
 - **File Upload or Paste** — Upload source files (.py, .js, .ts, .java, .go, .rs, .rb, .cpp, .php) or paste code directly
 - **Configurable Swarm** — Toggle individual agents, set analysis depth (Quick/Thorough/Exhaustive), focus area (Balanced/Security/Performance/Maintainability)

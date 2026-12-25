@@ -8,7 +8,7 @@ export const PROVIDERS = {
     id: "claude",
     name: "Claude (Anthropic)",
     placeholder: "sk-ant-api03-...",
-    model: "claude-sonnet-4-20250514",
+    model: "claude-sonnet-5-6",
     keyPrefix: "sk-ant-",
   },
   openai: {
@@ -35,8 +35,10 @@ async function callClaude({ apiKey, systemPrompt, userPrompt, maxTokens }) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       apiKey,
-      model: "claude-sonnet-4-20250514",
-      max_tokens: maxTokens,
+      model: PROVIDERS.claude.model,
+      // Sonnet 5.6 always thinks first and thinking counts toward max_tokens.
+      max_tokens: maxTokens + 8000,
+      output_config: { effort: "low" },
       system: systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
     }),
@@ -87,7 +89,7 @@ export async function validateKey(provider, apiKey) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           apiKey,
-          model: "claude-sonnet-4-20250514",
+          model: PROVIDERS.claude.model,
           max_tokens: 10,
           messages: [{ role: "user", content: "Reply OK" }],
         }),
